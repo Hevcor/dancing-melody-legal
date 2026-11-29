@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feedback — Dancing Melody</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #1f2430;
+    --muted: #5d6678;
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --border: #e3e6ef;
+    --field: #fbfbfe;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 16px 72px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.66;
+    font-size: 16px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 38px 42px;
+    box-shadow: 0 8px 28px rgba(31, 36, 48, 0.06);
+  }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 26px; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; letter-spacing: -0.3px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  .sub a { color: var(--accent); text-decoration: none; }
+  .sub a:hover { text-decoration: underline; }
+  p { margin: 0 0 14px; }
+  .intro { color: var(--muted); font-size: 15px; }
+  label { display: block; font-weight: 600; font-size: 14px; margin: 18px 0 6px; }
+  label .opt { color: var(--muted); font-weight: 400; }
+  input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--field);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); background: #fff; }
+  textarea { min-height: 130px; resize: vertical; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  button, .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 11px 20px; border-radius: 9px; font: inherit; font-size: 15px; font-weight: 600;
+    cursor: pointer; border: 1px solid transparent; text-decoration: none;
+  }
+  .primary { background: var(--accent); color: #fff; }
+  .primary:hover { background: var(--accent-hover); }
+  .secondary { background: #fff; color: var(--text); border-color: var(--border); }
+  .secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .note {
+    margin-top: 24px; padding: 13px 16px; border-radius: 10px;
+    background: #f3f4fa; border: 1px solid var(--border);
+    color: var(--muted); font-size: 13px;
+  }
+  .status { margin-top: 14px; font-size: 14px; color: #1a7f37; min-height: 20px; }
+  footer { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  @media (max-width: 640px) {
+    body { padding: 18px 10px 48px; }
+    .card { padding: 24px 18px; border-radius: 10px; }
+    h1 { font-size: 23px; }
+    .grid { grid-template-columns: 1fr; }
+    .actions button, .actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+
+    <header>
+      <h1>Send feedback</h1>
+      <p class="sub">Dancing Melody · com.habith.dancingmelody · <a href="privacy-policy.html">Privacy Policy</a></p>
+    </header>
+
+    <p class="intro">Found a bug or have an idea? Fill in the form below. This page does not store your data — feedback is sent directly by email, or posted as a GitHub issue if you choose that option. 中文反馈也可以。</p>
+
+    <form id="feedbackForm" novalidate>
+      <label for="type">Feedback type</label>
+      <select id="type">
+        <option value="Bug report">Bug report</option>
+        <option value="Feature request">Feature request</option>
+        <option value="Performance issue">Performance issue</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="email">Your email <span class="opt">(optional — only if you want a reply)</span></label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+
+      <div class="grid">
+        <div>
+          <label for="device">Device model <span class="opt">(optional)</span></label>
+          <input id="device" type="text" placeholder="e.g. Pixel 7, Galaxy S23">
+        </div>
+        <div>
+          <label for="android">Android version <span class="opt">(optional)</span></label>
+          <input id="android" type="text" placeholder="e.g. Android 14">
+        </div>
+      </div>
+
+      <label for="appver">App version <span class="opt">(optional — see Settings → Apps → Dancing Melody)</span></label>
+      <input id="appver" type="text" placeholder="e.g. 1.2.6">
+
+      <label for="message">What happened? <span class="opt">(required)</span></label>
+      <textarea id="message" placeholder="Describe the issue, which mode you were using (flames, fountain, LED bars…), and how to reproduce it."></textarea>
+
+      <p class="hint">Tip: tap “Copy device info” and paste it into the description — it helps me reproduce the issue faster.</p>
+
+      <div class="actions">
+        <button type="submit" class="primary">Send by email</button>
+        <button type="button" class="secondary" id="copyInfo">Copy device info</button>
+        <a class="btn secondary" id="githubIssue" href="#" target="_blank" rel="noopener">Post as GitHub issue</a>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </form>
+
+    <div class="note">
+      <strong>Privacy:</strong> this page runs entirely in your browser. Nothing is uploaded or stored on a server. The “Copy device info” button only copies your browser user agent, screen size, language and time zone to your clipboard — it does not send anything.
+    </div>
+
+    <footer>
+      Dancing Melody by Hevcor · <a href="privacy-policy.html">Privacy Policy</a>
+    </footer>
+
+  </div>
+</div>
+
+<script>
+  // ── Configuration ─────────────────────────────────────────────
+  var CONTACT_EMAIL = 'zhengyang880810@gmail.com';
+  var GITHUB_REPO   = 'Hevcor/dancing-melody-legal';
+  // ──────────────────────────────────────────────────────────────
+
+  var form     = document.getElementById('feedbackForm');
+  var statusEl = document.getElementById('status');
+
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
+
+  function deviceInfo() {
+    return [
+      'Device: ' + (val('device') || 'unknown'),
+      'Android: ' + (val('android') || 'unknown'),
+      'App version: ' + (val('appver') || 'unknown')
+    ].join('\n');
+  }
+
+  function buildBody() {
+    return [
+      val('message'),
+      '',
+      '---',
+      'Type: ' + val('type'),
+      deviceInfo(),
+      'Reply to: ' + (val('email') || 'not provided'),
+      '',
+      'Submitted from: ' + location.href
+    ].join('\n');
+  }
+
+  function subject() {
+    var t = val('type') || 'Feedback';
+    var d = val('device');
+    return '[Dancing Melody] ' + t + (d ? ' — ' + d : '');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!val('message')) {
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = 'Please describe the issue before sending.';
+      document.getElementById('message').focus();
+      return;
+    }
+    var url = 'mailto:' + CONTACT_EMAIL +
+      '?subject=' + encodeURIComponent(subject()) +
+      '&body=' + encodeURIComponent(buildBody());
+    statusEl.style.color = '#1a7f37';
+    statusEl.textContent = 'Opening your email app…';
+    window.location.href = url;
+  });
+
+  document.getElementById('githubIssue').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (!val('message')) {
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = 'Please describe the issue before posting.';
+      document.getElementById('message').focus();
+      return;
+    }
+    var url = 'https://github.com/' + GITHUB_REPO + '/issues/new' +
+      '?title=' + encodeURIComponent(subject()) +
+      '&body=' + encodeURIComponent(buildBody());
+    window.open(url, '_blank', 'noopener');
+  });
+
+  document.getElementById('copyInfo').addEventListener('click', function () {
+    var info = deviceInfo() +
+      '\nUser agent: ' + navigator.userAgent +
+      '\nScreen: ' + screen.width + 'x' + screen.height +
+      '\nLanguage: ' + navigator.language +
+      '\nTime zone: ' + (Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown');
+    var done = function () {
+      statusEl.style.color = '#1a7f37';
+      statusEl.textContent = 'Device info copied to clipboard.';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(info).then(done, function () { fallbackCopy(info, done); });
+    } else {
+      fallbackCopy(info, done);
+    }
+  });
+
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (err) {
+      statusEl.style.color = '#b42318';
+      statusEl.textContent = 'Copy failed — please type the details manually.';
+    }
+    document.body.removeChild(ta);
+  }
+</script>
+</body>
+</html>
